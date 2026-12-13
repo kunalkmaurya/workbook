@@ -6,13 +6,32 @@ const globalForDb = globalThis as unknown as {
   __workbookSchemaPromise?: Promise<void>;
 };
 
+function normalizeConnectionString(raw: string): string {
+  const trimmed = raw.trim();
+  const withoutPsql = trimmed.startsWith("psql ")
+    ? trimmed.slice(5).trim()
+    : trimmed;
+  return withoutPsql.replace(/^['"]|['"]$/g, "");
+}
+
 function getPool(): Pool {
   if (!globalForDb.__workbookPool) {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) {
+    const rawUrl = process.env.DATABASE_URL;
+    if (!rawUrl) {
       throw new Error("DATABASE_URL environment variable is not set.");
     }
-    globalForDb.__workbookPool = new Pool({ connectionString });
+    const connectionString = normalizeConnectionString(rawUrl);
+    const useSsl =
+      connectionString.includes("neon.tech") ||
+      connectionString.includes("sslmode=require");
+
+    globalForDb.__workbookPool = new Pool({
+      connectionString,
+      ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    });
   }
   return globalForDb.__workbookPool;
 }
