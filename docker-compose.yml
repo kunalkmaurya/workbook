@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: workbook-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: workbook
+      POSTGRES_PASSWORD: workbook_dev_pass
+      POSTGRES_DB: workbook
+    ports:
+      - "5432:5432"
+    volumes:
+      - workbook_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workbook -d workbook"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  workbook_pgdata:
