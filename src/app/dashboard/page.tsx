@@ -1,5 +1,6 @@
-import { DashboardShell } from "@/components/dashboard";
+import { DashboardContent } from "@/components/dashboard/dashboard-content";
+import { dashboardViews } from "@/components/dashboard/data";
 
 export default function DashboardPage() {
-  return <DashboardShell />;
+  return <DashboardContent view={dashboardViews["All systems"]} />;
 }

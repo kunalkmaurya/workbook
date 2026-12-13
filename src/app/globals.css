@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cds-background: #f4f4f4;
+  --cds-layer: #ffffff;
+  --cds-layer-accent: #e0e0e0;
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-border-subtle: #e0e0e0;
+  --cds-border-strong: #8d8d8d;
+  --cds-interactive: #0f62fe;
+  --cds-interactive-hover: #0353e9;
+  --cds-tag-blue-bg: #d0e2ff;
+  --cds-tag-blue-text: #0043ce;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--cds-background);
+  --color-foreground: var(--cds-text-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-family: var(--font-geist-sans), "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -23,6 +32,6 @@ html {
 }
 
 ::selection {
-  background: #171717;
+  background: #0f62fe;
   color: #ffffff;
 }
